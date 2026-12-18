@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cms-dimuon-distributed"
+version = "0.1.0"
+description = "Orchestration layer running cms-dimuon-analysis shards on Mini-HTCondor"
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "numpy>=2.0,<3",
+    "requests>=2.31,<3",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+]
+
+[project.scripts]
+dimuon-dist = "dimuon_distributed.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dimuon_distributed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
